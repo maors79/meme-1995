@@ -30,7 +30,7 @@ form.onsubmit=async e=>{
  btn.disabled=true;btn.textContent='פותחים את הדלת…';msg.textContent='';
  try{
  if(!crypto.subtle||!window.DecompressionStream)throw Error('browser');
- if(!payload){const response=await fetch('./visit.bin?v=67306d336709');if(!response.ok)throw Error('network');payload=new Uint8Array(await response.arrayBuffer())}
+ if(!payload){const response=await fetch('./visit.bin?v=557862819e74');if(!response.ok)throw Error('network');payload=new Uint8Array(await response.arrayBuffer())}
  const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(input.value.trim()),'PBKDF2',false,['deriveKey']);
  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:payload.slice(0,16),iterations:600000,hash:'SHA-256'},raw,{name:'AES-GCM',length:256},false,['decrypt']);
  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:payload.slice(16,28)},key,payload.subarray(28));
